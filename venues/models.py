@@ -48,23 +48,33 @@ class AvailableDate(models.Model):
 
 
 class Booking(models.Model):
+    Status_PENDING = "pending"
+    Status_CONFIRMED = "confirmed"
+    Status_Declined = "declined"
+    Status_CHOICES = [
+        (Status_PENDING, "Pending"),
+        (Status_CONFIRMED, "Confirmed"),
+        (Status_Declined, "Declined"),
+    ]
     venue = models.ForeignKey(Venue, on_delete=models.CASCADE, related_name="bookings")
     booker = models.ForeignKey(
         settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="bookings"
     )
 
-    
+    status = models.CharField(
+        max_length=20,
+        choices=Status_CHOICES,
+        default=Status_PENDING
+    )
+    start_time = models.TimeField(null=True, blank=True)
+    end_time = models.TimeField(null=True, blank=True)
     date = models.DateField()
     event_name = models.CharField(max_length=120)
     created_at = models.DateTimeField(auto_now_add=True)
 
     class Meta:
-        ordering = ["date"]
-        constraints = [
-            models.UniqueConstraint(
-                fields=["venue", "date"], name="one_booking_per_venue_per_day"
-            )
-        ]
+        ordering = ["date", "start_time"]
+        
 
     def __str__(self):
         return f"{self.event_name} at {self.venue.name} on {self.date}"

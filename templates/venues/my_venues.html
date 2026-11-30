@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block title %}My Venues{% endblock title %}
+
+{% block header_buttons %}
+  <a href="{% url 'home' %}" class="btn-home">Back to Home</a>
+  {{ block.super }}
+  
+{% endblock header_buttons %}
+
+{% block content %}
+<h1>My Venues</h1>
+{% if venues %}
+  <div class="venue-cards my-venues_list">
+    {% for venue in venues %}
+      <div class="venue-card">
+        <h2 class="venue-card_title">{{ venue.name }}</h2>
+        <p class="venue-card_location">{{ venue.address }}, {{ venue.city }}</p>
+        <p class="venue-card_description">{{ venue.description|linebreaks }}</p>
+        <ul class="venue-card_facts">
+          <li><strong>Capacity:</strong> {{ venue.capacity }}</li>
+            <li>
+              <strong>Price:</strong>
+              {% if venue.price_per_hour %}${{ venue.price_per_hour }}/hour{% else %}Free{% endif %}
+            </li>
+          <li><strong>Listed by:</strong> {{ venue.owner.username }}</li>
+        </ul>
+         <div class="venue-form_actions">
+          <a href="{% url 'venue_detail' venue.id %}" class="button button--secondary">View Details</a>
+          <a href="{% url 'venue_edit' venue.id %}" class="button button--primary">Edit Venue</a>
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+{% else %}
+  <p>You have not listed any venues yet. <a href="{% url 'venue_create' %}">List a venue</a> to get started!</p>
+{% endif %}
+{% endblock content %}

@@ -1,10 +1,10 @@
 {% extends "base.html" %}
 
-{% block title %}List a venue{% endblock title %}
+{% block title %}{% if object %}Edit venue{% else %}List a venue{% endif %}{% endblock title %}
 
 {% block content %}
 <section class="venue-form">
-  <h1>List a venue</h1>
+  <h1>{% if object %}Edit venue{% else %}List a venue{% endif %}</h1>
   <form method="post">
     {% csrf_token %}
     {% for field in form %}

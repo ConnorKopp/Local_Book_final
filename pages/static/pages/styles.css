@@ -6,20 +6,68 @@
   --hero-text-color: #359c5d;
   --button-background: #359c5d;
   --button-text-color: #fff;
-  --login-background: #8d694e;
+  --login-background: #359c5d;
   --login-text-color: #fff;
-  --signup-background: #359c5d;
+  --signup-background: #8d694e;
   --signup-text-color: #fff;
+  --darkmode-button: #359c5d;
+  --hero-description: #244b66;
+  --venue-background: #fffaf5;
+  --venue-location: #8d694e;
+  --venue-description: #756456;
+  --venue-titles: #756456;
+  --venue-form-border: #d5e5ef;
+  --venue-form-text: #244b66;
+  --venue-form-input-background: #fff;
+  --venue-form-input-border: #9bbbd0;
+  --venue-form-input-text: #244b66;
+  --venue-form-help: #567386;
+  --venue-form-error: #a52929;
+  --venue-form-focus: #397ead;
+  --venue-form-focus-ring: rgb(57 126 173 / 20%);
+  --venue-price-primary: #356a40;
+  --venue-price-secondary: #756456;
+  --venue-link: #397449;
+  --user-text: #244b66;
+  --venue-fact-background: #f0f7fc;
 }
 
 body.dark {
-  --background: #f0f8ff;
+  --background: #1e1e1e;
+  --header-background: #2c2c2c;
+  --hero-text-background: #3a3a3a;
+  --hero-text-color: #ffffff;
+  --button-background: #8d694e;
+  --button-text-color: #ffffff;
+  --login-background: #8d694e;
+  --login-text-color: #ffffff;
+  --signup-background: #359c5d;
+  --signup-text-color: #ffffff;
+  --darkmode-button: #8d694e;
+  --hero-description: #ffffff;
+  --venue-background: #2c2c2c;
+  --venue-location: #ffffff;
+  --venue-titles: #ffffff;
+  --venue-description: #ffffff;
+  --venue-form-border: #4a5560;
+  --venue-form-text: #f3f4f6;
+  --venue-form-input-background: #1e1e1e;
+  --venue-form-input-border: #64748b;
+  --venue-form-input-text: #f3f4f6;
+  --venue-form-help: #cbd5e1;
+  --venue-form-error: #ff8a80;
+  --venue-form-focus: #80cbc35d;
+  --venue-form-focus-ring: rgb(76 175 80 / 28%);
+  --venue-price-primary: #80cbc4;
+  --venue-price-secondary: #cbd5e1;
+  --venue-link: #80cbc4;
+  --user-text: #f3f4f6;
+  --venue-fact-background: #1e1e1e;
 }
 
 body {
   margin: 0;
   font-family: Georgia, "Times New Roman", serif;
-  color: #244b66;
   background: var(--background);
 }
 
@@ -49,7 +97,8 @@ header h2 {
 .login,
 .signup,
 .explore,
-.button {
+.button,
+.button-dark {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -60,6 +109,19 @@ header h2 {
   font: inherit;
   text-decoration: none;
   cursor: pointer;
+}
+
+h1,
+p{
+  color: var(--venue-description);
+}
+
+a {
+  font-weight: 700;
+  color: var(--venue-link);
+}
+.button-dark {
+  background-color: var(--darkmode-button);
 }
 
 .buttons a {
@@ -94,7 +156,8 @@ header h2 {
 .login:hover,
 .signup:hover,
 .explore:hover,
-.button:hover {
+.button:hover,
+.button-dark:hover {
   filter: brightness(0.94);
 }
 
@@ -121,6 +184,7 @@ header h2 {
 }
 
 .hero p {
+  color: var(--hero-description);
   font-size: 18px;
   max-width: 400px;
   margin: 0 auto;
@@ -155,6 +219,7 @@ header h2 {
 
 .site-user {
   margin-right: auto;
+  color: var(--user-text);
 }
 
 .inline-form {
@@ -180,7 +245,7 @@ header h2 {
   padding: 28px;
   border: 1px solid #d5e5ef;
   border-radius: 10px;
-  background: #fff;
+  background: var(--venue-background);
   box-shadow: 0 4px 14px #244b6614;
 }
 
@@ -203,7 +268,7 @@ header h2 {
 
 .venue-feed_intro h1 {
   margin: 0;
-  color: #493b31;
+  color: var(--venue-titles);
   font-size: clamp(2rem, 5vw, 2.8rem);
   line-height: 1.1;
 }
@@ -211,7 +276,7 @@ header h2 {
 .venue-feed_intro > p:last-child {
   max-width: 560px;
   margin: 12px 0 0;
-  color: #756456;
+  color: var(--venue-description);
   line-height: 1.6;
 }
 
@@ -220,11 +285,16 @@ header h2 {
   gap: 16px;
 }
 
+.my-venues_list {
+  display: grid;
+  gap: 16px;
+}
+
 .venue-card {
   padding: 24px 28px;
   border: 1px solid #e2d3c7;
   border-radius: 12px;
-  background: #fffaf5;
+  background: var(--venue-background);
   box-shadow: 0 5px 16px rgb(81 57 39 / 9%);
   transition: transform 160ms ease, box-shadow 160ms ease;
 }
@@ -244,7 +314,7 @@ header h2 {
 
 .venue-card_location {
   margin: 0;
-  color: #756456;
+  color: var(--venue-location);
   font-size: 0.95rem;
 }
 
@@ -259,12 +329,12 @@ header h2 {
 
 .venue-card_title {
   margin: 14px 0 8px;
-  color: #493b31;
+  color: var(--venue-titles);
   font-size: 1.4rem;
 }
 
 .venue-card_title a {
-  color: inherit;
+  color: var(--venue-titles);
   text-decoration: none;
 }
 
@@ -275,7 +345,7 @@ header h2 {
 
 .venue-card_description {
   margin: 0;
-  color: #625548;
+  color: var(--venue-description);
   line-height: 1.6;
 }
 
@@ -295,16 +365,16 @@ header h2 {
   align-items: baseline;
   gap: 5px;
   margin: 0;
-  color: #756456;
+  color: var(--venue-price-secondary);
 }
 
 .venue-card_price strong {
-  color: #356a40;
+  color: var(--venue-price-primary);
   font-size: 1.25rem;
 }
 
 .venue-card_link {
-  color: #397449;
+  color: var(--venue-link);
   font-weight: 700;
   text-decoration: none;
 }
@@ -316,11 +386,11 @@ header h2 {
 
 .venue-detail_title {
   margin: 0 0 10px;
-  color: #244b66;
+  color: var(--venue-titles);
 }
 
 .venue-detail_location {
-  color: #567386;
+  color: var(--venue-location);
 }
 
 .venue-feed_sentinel {
@@ -346,13 +416,23 @@ header h2 {
   margin: 24px 0;
   padding: 18px;
   border-radius: 8px;
-  background: #f0f7fc;
+  background: var(--venue-fact-background);
   list-style: none;
 }
 
 .venue-form h1 {
   margin: 0 0 24px;
-  color: #244b66;
+  color: var(--venue-form-text);
+}
+
+.venue-form {
+  border-color: var(--venue-form-border);
+  color: var(--venue-form-text);
+  color-scheme: light;
+}
+
+body.dark .venue-form {
+  color-scheme: dark;
 }
 
 .venue-form_field {
@@ -370,28 +450,29 @@ header h2 {
 .venue-form_field textarea {
   width: 100%;
   padding: 10px 12px;
-  border: 1px solid #9bbbd0;
+  border: 1px solid var(--venue-form-input-border);
   border-radius: 5px;
-  color: #244b66;
+  background: var(--venue-form-input-background);
+  color: var(--venue-form-input-text);
   font: inherit;
 }
 
 .venue-form_field input:focus,
 .venue-form_field select:focus,
 .venue-form_field textarea:focus {
-  border-color: #397ead;
-  outline: 2px solid rgb(57 126 173 / 20%);
+  border-color: var(--venue-form-focus);
+  outline: 2px solid var(--venue-form-focus-ring);
 }
 
 .venue-form_help {
   margin-top: 5px;
-  color: #567386;
+  color: var(--venue-form-help);
   font-size: 0.9rem;
 }
 
 .venue-form_error {
   margin-top: 5px;
-  color: #a52929;
+  color: var(--venue-form-error);
   font-size: 0.9rem;
 }
 
@@ -407,14 +488,16 @@ header h2 {
   place-items: center;
   padding: 24px 12px;
 }
+ul{
+  color: var(--venue-form-help);
+}
 
 .auth-card {
   width: min(100%, 460px);
   padding: 40px;
-  border: 1px solid #d8c6b8;
+  border: 1px solid var(--venue-form-border);
   border-radius: 16px;
-  background: #fffaf5;
-  box-shadow: 0 12px 32px rgb(81 57 39 / 14%);
+  background: var(--venue-background);
 }
 
 .auth-card--signup {
@@ -432,13 +515,13 @@ header h2 {
 
 .auth-card h1 {
   margin: 0;
-  color: #493b31;
+  color: var(--venue-form-text);
   font-size: clamp(1.7rem, 5vw, 2.2rem);
 }
 
 .auth-intro {
   margin: 10px 0 28px;
-  color: #756456;
+  color: var(--venue-description);
   line-height: 1.5;
 }
 
@@ -449,7 +532,7 @@ header h2 {
 .auth-form label {
   display: block;
   margin-bottom: 7px;
-  color: #493b31;
+  color: var(--venue-form-text);
   font-weight: 700;
 }
 
@@ -460,28 +543,28 @@ header h2 {
   width: 100%;
   min-height: 46px;
   padding: 10px 12px;
-  border: 1px solid #cbb8a8;
+  border: 1px solid var(--venue-form-input-border);
   border-radius: 7px;
-  background: #fff;
-  color: #493b31;
+  background: var(--venue-form-input-background);
+  color: var(--venue-form-input-text);
   font: inherit;
 }
 
 .auth-form input:focus {
-  border-color: var(--button-background);
-  outline: 3px solid rgb(53 156 93 / 18%);
+  border-color: var(--venue-form-focus);
+  outline: 3px solid var(--venue-form-focus-ring);
 }
 
 .auth-form .errorlist {
   margin: 0 0 8px;
   padding-left: 20px;
-  color: #a52929;
+  color: var(--venue-form-error);
 }
 
 .auth-form .helptext {
   display: block;
   margin-top: 6px;
-  color: #756456;
+  color: var(--venue-form-help);
   font-size: 0.9rem;
   line-height: 1.45;
 }
@@ -504,7 +587,7 @@ header h2 {
   justify-content: space-between;
   gap: 12px;
   margin-top: 22px;
-  color: #756456;
+  color: var(--venue-description);
   font-size: 0.92rem;
 }
 
@@ -513,7 +596,7 @@ header h2 {
 }
 
 .auth-links a {
-  color: #397449;
+  color: var(--venue-link);
   font-weight: 700;
   text-decoration: none;
 }
@@ -554,5 +637,15 @@ header h2 {
 
   .auth-card {
     padding: 28px 22px;
-  }
+  }  
+}
+
+.skip-link {
+  position: fixed;
+  z-index: 1000;
+  transform: translateY(-150%);
+}
+
+.skip-link:focus {
+  transform: translateY(0);
 }
