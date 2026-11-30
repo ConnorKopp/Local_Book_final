@@ -32,7 +32,7 @@
       <div class="booking-request">
         <p>
           {{ booking.date|date:"M j, Y" }}: {{ booking.event_name }}
-          (requested by {{ booking.booker.username }}) — {{ booking.get_status_display }}
+          (requested by {{ booking.booker.username }}) - {{ booking.get_status_display }}
         </p>
         {% if booking.status == "pending" %}
           <form method="post" action="{% url 'booking_update_status' venue.pk booking.pk %}">

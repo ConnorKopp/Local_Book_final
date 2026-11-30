@@ -1,4 +1,3 @@
-
 :root {
   --background: #cfbbac;
   --header-background: #f8deca;
@@ -428,13 +427,7 @@ a {
 .venue-form {
   border-color: var(--venue-form-border);
   color: var(--venue-form-text);
-  color-scheme: light;
 }
-
-body.dark .venue-form {
-  color-scheme: dark;
-}
-
 .venue-form_field {
   margin-bottom: 18px;
 }
