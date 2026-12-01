@@ -4,10 +4,13 @@ from .views import (
     VenueCreateView,
     VenueDetailView,
     VenueListView,
+    VenueUpdateView,
     book_venue,
     manage_availability,
+    update_booking_status,
     venue_feed,
     venue_feed_items,
+    my_venues,
 )
 
 urlpatterns = [
@@ -16,6 +19,13 @@ urlpatterns = [
     path("feed/items/", venue_feed_items, name="venue_feed_items"),
     path("new/", VenueCreateView.as_view(), name="venue_create"),
     path("<int:pk>/", VenueDetailView.as_view(), name="venue_detail"),
+    path("<int:pk>/edit/", VenueUpdateView.as_view(), name="venue_edit"),
     path("<int:pk>/availability/", manage_availability, name="venue_availability"),
     path("<int:pk>/book/", book_venue, name="venue_book"),
+    path(
+        "<int:pk>/bookings/<int:booking_pk>/status/",
+        update_booking_status,
+        name="booking_update_status",
+    ),
+    path("my_venues/", my_venues, name="my_venues"),
 ]

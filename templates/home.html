@@ -7,11 +7,13 @@
 
     <title>Local Book</title>
     
-    <link rel="stylesheet" href="{% static 'pages/styles.css' %}" />
+    <link rel="stylesheet" href="{% static 'pages/styles.css' %}?v=2" />
+    <script src="{% static 'pages/theme.js' %}" defer></script>
 
   </head>
 
   <body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
     <header class="header-follow">
       <img
         src="{% static 'pages/Local-logo.png' %}"
@@ -22,7 +24,8 @@
 
       <div class="buttons">
         {% if user.is_authenticated %}
-          <span>Welcome, {{ user.username }}</span>
+          <span class="site-user">Welcome, {{ user.username }}</span>
+          <a href="{% url 'my_venues' %}" class ="signup">My Venues</a>
           <a href="{% url 'venue_create' %}" class="signup">List a venue</a>
           <form method="post" action="{% url 'logout' %}" style="display: inline">
             {% csrf_token %}
@@ -32,10 +35,11 @@
           <a href="{% url 'login' %}" class="login">Log In</a>
           <a href="{% url 'signup' %}" class="signup">Sign Up</a>
         {% endif %}
+        <button type="button" class="button-dark" id="dark-toggle">Dark Mode</button>
 </div>
     </header>
 
-    <section class="hero">
+    <section id="main-content" class="hero">
       <h1>Book A Place - Share The Space</h1>
 
       <p>The best place to find unique local spaces</p>

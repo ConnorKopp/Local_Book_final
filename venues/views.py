@@ -9,7 +9,8 @@ from django.contrib.auth.mixins import LoginRequiredMixin
 from django.core.paginator import Paginator
 from django.http import HttpResponse, HttpResponseForbidden
 from django.shortcuts import render, get_object_or_404,redirect
-from django.views.generic import CreateView, DetailView, ListView
+from django.views.generic import CreateView, DetailView, ListView, UpdateView
+from django.views.decorators.http import require_POST
 
 from .forms import VenueForm
 from .models import Venue, AvailableDate, Booking, Venue
@@ -28,7 +29,11 @@ class VenueDetailView(DetailView):
         context = super().get_context_data(**kwargs)
         venue = self.object
         today = timezone.localdate()
-        booked = set(venue.bookings.values_list("date", flat=True))
+        booked = set(
+            venue.bookings.exclude(status=Booking.Status_Declined).values_list(
+                "date", flat=True
+            )
+        )
         open_dates = venue.available_dates.filter(date__gte=today).exclude(
             date__in=booked
         )
@@ -48,6 +53,19 @@ class VenueCreateView(LoginRequiredMixin, CreateView):
     template_name = "venues/venue_form.html"
     def form_valid(self, form):
         form.instance.owner = self.request.user
+        return super().form_valid(form)
+
+
+class VenueUpdateView(LoginRequiredMixin, UpdateView):
+    model = Venue
+    form_class = VenueForm
+    template_name = "venues/venue_form.html"
+
+    def get_queryset(self):
+        return Venue.objects.filter(owner=self.request.user)
+
+    def form_valid(self, form):
+        messages.success(self.request, "Venue details updated.")
         return super().form_valid(form)
 
 def venue_feed(request):
@@ -93,7 +111,11 @@ def manage_availability(request, pk):
         return HttpResponseForbidden("Only the venue owner can edit availability.")
 
     today = timezone.localdate()
-    booked = set(venue.bookings.values_list("date", flat=True))
+    booked = set(
+        venue.bookings.exclude(status=Booking.Status_Declined).values_list(
+            "date", flat=True
+        )
+    )
 
     if request.method == "POST":
         chosen = {d for d in parse_dates(request.POST.get("dates", "")) if d >= today}
@@ -139,7 +161,11 @@ def book_venue(request, pk):
         venue.available_dates.filter(date__gte=timezone.localdate()).values_list(
             "date", flat=True
         )
-    ) - set(venue.bookings.values_list("date", flat=True))
+    ) - set(
+        venue.bookings.exclude(status=Booking.Status_Declined).values_list(
+            "date", flat=True
+        )
+    )
     if not chosen <= open_dates:
         messages.error(request, "One of those dates isn't available. Please pick again.")
         return redirect(venue)
@@ -158,5 +184,40 @@ def book_venue(request, pk):
         )
         return redirect(venue)
 
-    messages.success(request, f"Booked {len(chosen)} date(s) for {event_name}.")
+    messages.success(
+        request,
+        f"Request sent for {len(chosen)} date(s). The venue owner must confirm it.",
+    )
     return redirect(venue)
+
+
+@login_required
+@require_POST
+def update_booking_status(request, pk, booking_pk):
+    venue = get_object_or_404(Venue, pk=pk)
+    if venue.owner != request.user:
+        return HttpResponseForbidden("Only the venue owner can update booking requests.")
+
+    booking = get_object_or_404(Booking, pk=booking_pk, venue=venue)
+    status = request.POST.get("status")
+    if status not in (Booking.Status_CONFIRMED, Booking.Status_Declined):
+        messages.error(request, "Choose whether to confirm or decline this request.")
+        return redirect(venue)
+
+    updated = Booking.objects.filter(
+        pk=booking.pk,
+        status=Booking.Status_PENDING,
+    ).update(status=status)
+    if not updated:
+        messages.error(request, "This booking request has already been decided.")
+    elif status == Booking.Status_CONFIRMED:
+        messages.success(request, "Booking request confirmed.")
+    else:
+        messages.success(request, "Booking request declined.")
+    return redirect(venue)
+
+
+@login_required
+def my_venues(request):
+    user_venues = Venue.objects.filter(owner=request.user)
+    return render(request, "venues/my_venues.html", {"venues": user_venues})

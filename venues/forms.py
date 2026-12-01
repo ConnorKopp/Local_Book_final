@@ -15,3 +15,19 @@ class VenueForm(forms.ModelForm):
             "capacity": forms.NumberInput(attrs={"class": "form-control"}),
             "price_per_hour": forms.NumberInput(attrs={"class": "form-control"}),
         }
+
+class BookingRequestForm(forms.Form):
+    event_name = forms.CharField(
+        max_length=120,
+        widget=forms.TextInput(attrs={"class": "form-control"}),
+    )
+    date = forms.DateField(
+        widget=forms.DateInput(attrs={"type": "date", "class": "form-control"}),
+    )
+    start_time = forms.TimeField(
+        widget=forms.TimeInput(attrs={"type": "time", "class": "form-control"}),
+    )
+    end_time = forms.TimeField(
+        widget=forms.TimeInput(attrs={"type": "time", "class": "form-control"}),
+    )
+    
