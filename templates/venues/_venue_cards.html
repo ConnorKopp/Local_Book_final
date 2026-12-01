@@ -1,5 +1,16 @@
 {% for venue in venues %}
   <article class="venue-card">
+        {% if venue.images.exists %}
+      <div class="venue-card_images">
+        {% for venue_image in venue.images.all %}
+          <img
+            src="{{ venue_image.image.url }}"
+            alt="{{ venue.name }}"
+            class="venue-card_image"
+          >
+        {% endfor %}
+      </div>
+    {% endif %}
     <div class="venue-card_meta">
       <p class="venue-card_location">{{ venue.city }}</p>
       <span class="venue-card_capacity">Up to {{ venue.capacity }} guests</span>

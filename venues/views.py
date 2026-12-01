@@ -13,7 +13,7 @@ from django.views.generic import CreateView, DetailView, ListView, UpdateView
 from django.views.decorators.http import require_POST
 
 from .forms import VenueForm
-from .models import Venue, AvailableDate, Booking, Venue
+from .models import Venue, VenueImage, AvailableDate, Booking
 FEED_PAGE_SIZE = 5
 
 class VenueListView(ListView):
@@ -51,10 +51,18 @@ class VenueCreateView(LoginRequiredMixin, CreateView):
     model = Venue
     form_class = VenueForm
     template_name = "venues/venue_form.html"
+
     def form_valid(self, form):
         form.instance.owner = self.request.user
-        return super().form_valid(form)
+        response = super().form_valid(form)
 
+        for image in self.request.FILES.getlist("images"):
+            VenueImage.objects.create(
+                venue=self.object,
+                image=image
+            )
+
+        return response
 
 class VenueUpdateView(LoginRequiredMixin, UpdateView):
     model = Venue

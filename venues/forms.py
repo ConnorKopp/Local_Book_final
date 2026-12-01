@@ -1,12 +1,40 @@
+
 from django import forms
 
 from .models import Venue
 
 
+class MultipleFileInput(forms.ClearableFileInput):
+    allow_multiple_selected = True
+
+
+class MultipleImageField(forms.ImageField):
+    def __init__(self, *args, **kwargs):
+        kwargs.setdefault("widget", MultipleFileInput())
+        super().__init__(*args, **kwargs)
+
+    def clean(self, data, initial=None):
+        clean_one = super().clean
+        if isinstance(data, (list, tuple)):
+            return [clean_one(item, initial) for item in data]
+        return clean_one(data, initial)
+
 class VenueForm(forms.ModelForm):
+    images = MultipleImageField(
+        required=False,
+        widget=MultipleFileInput(attrs={"class": "form-control"}),
+    )
+
     class Meta:
         model = Venue
-        fields = ["name", "description", "address", "city", "capacity", "price_per_hour"]
+        fields = [
+            "name",
+            "description",
+            "address",
+            "city",
+            "capacity",
+            "price_per_hour",
+        ]
         widgets = {
             "name": forms.TextInput(attrs={"class": "form-control"}),
             "description": forms.Textarea(attrs={"class": "form-control", "rows": 4}),

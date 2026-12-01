@@ -78,4 +78,19 @@ class Booking(models.Model):
 
     def __str__(self):
         return f"{self.event_name} at {self.venue.name} on {self.date}"
-    
+
+
+class VenueImage(models.Model):
+    venue = models.ForeignKey(
+        Venue,
+        on_delete=models.CASCADE,
+        related_name="images"
+    )
+    image = models.ImageField(upload_to="venue_images/")
+    uploaded_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["uploaded_at"]
+
+    def __str__(self):
+        return f"Image for {self.venue.name}"
