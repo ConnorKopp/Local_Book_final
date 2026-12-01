@@ -317,6 +317,21 @@ a {
   font-size: 0.95rem;
 }
 
+.venue-card_images {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  margin-bottom: 16px;
+}
+
+.venue-card_image {
+  width: 220px;
+  height: 150px;
+  object-fit: cover;
+  border-radius: 8px;
+  flex-shrink: 0;
+}
+
 .venue-card_capacity {
   padding: 5px 10px;
   border-radius: 999px;

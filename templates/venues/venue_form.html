@@ -5,7 +5,7 @@
 {% block content %}
 <section class="venue-form">
   <h1>{% if object %}Edit venue{% else %}List a venue{% endif %}</h1>
-  <form method="post">
+  <form method="post" enctype="multipart/form-data">
     {% csrf_token %}
     {% for field in form %}
       <div class="venue-form_field">
