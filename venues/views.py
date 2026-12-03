@@ -3,13 +3,13 @@ from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.db import IntegrityError, transaction
 from django.utils import timezone
-
+from django.urls import reverse_lazy
 
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.core.paginator import Paginator
 from django.http import HttpResponse, HttpResponseForbidden
 from django.shortcuts import render, get_object_or_404,redirect
-from django.views.generic import CreateView, DetailView, ListView, UpdateView
+from django.views.generic import CreateView, DetailView, ListView, UpdateView, DeleteView
 from django.views.decorators.http import require_POST
 
 from .forms import VenueForm
@@ -55,6 +55,18 @@ class VenueCreateView(LoginRequiredMixin, CreateView):
         form.instance.owner = self.request.user
         return super().form_valid(form)
 
+
+class VenueDeleteView(LoginRequiredMixin, DeleteView):
+    model = Venue
+    success_url = reverse_lazy("my_venues")
+    http_method_names = ["post"]  # only the button's POST works
+
+    def get_queryset(self):
+        return Venue.objects.filter(owner=self.request.user)
+
+    def form_valid(self, form):
+        messages.success(self.request, f"Deleted {self.object.name}.")
+        return super().form_valid(form)
 
 class VenueUpdateView(LoginRequiredMixin, UpdateView):
     model = Venue
