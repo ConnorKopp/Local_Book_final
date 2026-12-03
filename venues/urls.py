@@ -5,6 +5,7 @@ from .views import (
     VenueDetailView,
     VenueListView,
     VenueUpdateView,
+    VenueDeleteView,
     book_venue,
     manage_availability,
     update_booking_status,
@@ -28,4 +29,5 @@ urlpatterns = [
         name="booking_update_status",
     ),
     path("my_venues/", my_venues, name="my_venues"),
+    path("<int:pk>/delete/", VenueDeleteView.as_view(), name="venue_delete"),
 ]

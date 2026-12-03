@@ -80,6 +80,7 @@ header {
   display: flex;
   position: sticky;
   top: 0;
+  z-index: 100;
   justify-content: space-between;
   align-items: center;
   padding: 20px 8%;
@@ -488,6 +489,33 @@ a {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
+}
+
+.venue-card_actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.venue-card_delete {
+  margin: 0 0 0 auto; 
+}
+
+.button-danger {
+  padding: 12px 22px;  
+  border: 2px solid #d9534f;
+  border-radius: 6px;
+  background: transparent;
+  color: #d9534f;
+  font: inherit;
+  cursor: pointer;
+}
+
+.button-danger:hover,
+.button-danger:focus-visible {
+  background: #d9534f;
+  color: #fff;
 }
 
 .auth-page {
