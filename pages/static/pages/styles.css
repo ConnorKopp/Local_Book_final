@@ -197,7 +197,17 @@ a {
 .explore {
   margin-top: 20px;
 }
+.hero_actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 20px;
+}
 
+.hero_actions .explore {
+  margin-top: 0;
+}
 .about {
   text-align: center;
   padding: 50px 20px;

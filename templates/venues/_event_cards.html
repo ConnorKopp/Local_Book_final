@@ -1,0 +1,25 @@
+{% for event in events %}
+  <article class="venue-card">
+    <div class="venue-card_meta">
+      <p class="venue-card_location">{{ event.venue.city }}</p>
+      <span class="venue-card_capacity">{{ event.date|date:"D, M j, Y" }}</span>
+    </div>
+
+    <h2 class="venue-card_title">{{ event.event_name }}</h2>
+    <p class="venue-card_description">
+      At <a href="{{ event.venue.get_absolute_url }}?from=events">{{ event.venue.name }}</a>,
+      {{ event.venue.address }}
+      {% if event.start_time %}
+        <br>{{ event.start_time|time:"g:i A" }}{% if event.end_time %} to {{ event.end_time|time:"g:i A" }}{% endif %}
+      {% endif %}
+    </p>
+
+    <div class="venue-card_footer">
+      <p class="venue-card_price">
+        Hosted by <strong>{{ event.booker.username }}</strong>
+        <span>· Space holds up to {{ event.venue.capacity }}</span>
+      </p>
+      <a class="venue-card_link" href="{{ event.venue.get_absolute_url }}?from=events">View venue</a>
+    </div>
+  </article>
+{% endfor %}
