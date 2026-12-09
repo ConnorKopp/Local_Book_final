@@ -25,10 +25,18 @@
             </li>
           <li><strong>Listed by:</strong> {{ venue.owner.username }}</li>
         </ul>
-         <div class="venue-form_actions">
-          <a href="{% url 'venue_detail' venue.id %}" class="button button--secondary">View Details</a>
-          <a href="{% url 'venue_edit' venue.id %}" class="button button--primary">Edit Venue</a>
-        </div>
+         <div class="venue-form_actions venue-card_actions">
+            <a href="{% url 'venue_detail' venue.id %}" class="button button--secondary">View Details</a>
+            <a href="{% url 'venue_edit' venue.id %}" class="button button--primary">Edit Venue</a>
+
+            <form method="post"
+              action="{% url 'venue_delete' venue.id %}"
+              class="venue-card_delete"
+                onsubmit="return confirm('Delete {{ venue.name|escapejs }}? This also removes its available dates and all booking requests.');">
+              {% csrf_token %}
+              <button type="submit" class="button-danger">Delete venue</button>
+            </form>
+          </div>
       </div>
     {% endfor %}
   </div>
