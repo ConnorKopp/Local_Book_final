@@ -3,7 +3,7 @@ from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.db import IntegrityError, transaction
 from django.utils import timezone
-from django.urls import reverse_lazy
+from django.urls import reverse_lazy, reverse
 
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.core.paginator import Paginator
@@ -45,6 +45,20 @@ class VenueDetailView(DetailView):
             context["upcoming_bookings"] = venue.bookings.filter(
                 date__gte=today
             ).select_related("booker")
+
+
+        source = self.request.GET.get("from")
+        if source == "events":
+            context["back_url"] = reverse("event_feed")
+            context["back_label"]= "Back to events"
+        elif source == "my_venues":
+            context["back_url"] = reverse("my_venues")
+            context["back_label"] ="Back to my venues"
+        else:
+            context["back_url"] = reverse("venue_feed")
+            context["back_label"]="Back to venues"
+
+
         return context
 
 class VenueCreateView(LoginRequiredMixin, CreateView):
@@ -172,6 +186,8 @@ def book_venue(request, pk):
         return redirect(venue)
 
     event_name = request.POST.get("event_name", "").strip()
+   
+    is_private = request.POST.get("is_private") == "on"
     chosen = parse_dates(request.POST.get("dates", ""))
     if not event_name or not chosen:
         messages.error(request, "Enter an event name and pick at least one date.")
@@ -194,7 +210,7 @@ def book_venue(request, pk):
         with transaction.atomic():
             Booking.objects.bulk_create(
                 [
-                    Booking(venue=venue, booker=request.user, date=d, event_name=event_name)
+                    Booking(venue=venue, booker=request.user, date=d, event_name=event_name,is_private = is_private)
                     for d in sorted(chosen)
                 ]
             )
@@ -241,3 +257,29 @@ def update_booking_status(request, pk, booking_pk):
 def my_venues(request):
     user_venues = Venue.objects.filter(owner=request.user)
     return render(request, "venues/my_venues.html", {"venues": user_venues})
+
+def event_feed(request):
+    return render(request, "venues/event_feed.html")
+
+def event_feed_items(request):
+    events = (
+        Booking.objects.filter(
+            status=Booking.Status_CONFIRMED,
+            is_private=False,
+            date__gte=timezone.localdate(),
+            
+        )
+        .select_related("venue","booker")
+        .order_by("date", "start_time", "pk")
+    )
+    paginator = Paginator(events, FEED_PAGE_SIZE)
+    if paginator.count == 0:
+        return HttpResponse("")
+
+    try:
+        n = int(request.GET.get("page", 1))
+    except ValueError:
+        n = 1
+
+    page = paginator.page((n - 1) % paginator.num_pages + 1)
+    return render(request, "venues/_event_cards.html", {"events": page.object_list})

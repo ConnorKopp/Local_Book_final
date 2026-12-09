@@ -44,7 +44,10 @@
 
       <p>The best place to find unique local spaces</p>
 
-      <a href="{% url 'venue_feed' %}" class="explore">Doom Scroll Spaces</a>
+      <div class="hero_actions">
+        <a href="{% url 'venue_feed' %}" class="explore">Doom Scroll Spaces</a>
+        <a href="{% url 'event_feed' %}" class="explore">Doom Scroll Events</a>
+      </div>
     </section>
   </body>
 </html>

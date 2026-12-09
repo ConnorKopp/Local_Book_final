@@ -71,6 +71,8 @@ class Booking(models.Model):
     date = models.DateField()
     event_name = models.CharField(max_length=120)
     created_at = models.DateTimeField(auto_now_add=True)
+            
+    is_private = models.BooleanField(default=False)
 
     class Meta:
         ordering = ["date", "start_time"]
