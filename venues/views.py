@@ -73,8 +73,36 @@ class VenueUpdateView(LoginRequiredMixin, UpdateView):
         return Venue.objects.filter(owner=self.request.user)
 
     def form_valid(self, form):
-        messages.success(self.request, "Venue details updated.")
-        return super().form_valid(form)
+        response = super().form_valid(form)
+
+        for image in self.request.FILES.getlist("images"):
+            VenueImage.objects.create(
+                venue=self.object,
+                image=image
+            )
+
+        return response
+
+@login_required
+@require_POST
+def delete_venue_image(request, pk, image_pk):
+    venue = get_object_or_404(
+        Venue,
+        pk=pk,
+        owner=request.user
+    )
+
+    image = get_object_or_404(
+        VenueImage,
+        pk=image_pk,
+        venue=venue
+    )
+
+    image_file = image.image
+    image.delete()
+    image_file.delete(save=False)
+
+    return redirect("venue_edit", pk=venue.pk)
 
 def venue_feed(request):
     return render(request, "venues/venue_feed.html")
