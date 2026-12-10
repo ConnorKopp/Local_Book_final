@@ -128,6 +128,7 @@ header h2 {
 }
 
 h1,
+h2,
 p{
   color: var(--venue-description);
 }
