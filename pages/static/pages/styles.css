@@ -2,18 +2,20 @@
   --background: #cfbbac;
   --header-background: #f8deca;
   --hero-text-background: #d0bdbdcc;
-  --hero-text-color: #359c5d;
-  --button-background: #359c5d;
+  --hero-text-color: #276b3f;
+  --button-background: #276b3f;
   --button-text-color: #fff;
-  --login-background: #359c5d;
+  --login-background: #276b3f;
   --login-text-color: #fff;
-  --signup-background: #8d694e;
+  --signup-background: #6f4f3a;
   --signup-text-color: #fff;
-  --darkmode-button: #359c5d;
+  --darkmode-button: #276b3f;
   --hero-description: #244b66;
   --venue-background: #fffaf5;
   --venue-location: #8d694e;
   --venue-description: #756456;
+  --venue-feed-eyebrow: #276b3f;
+  --venue-feed-description: #6b584a;
   --venue-titles: #756456;
   --venue-form-border: #d5e5ef;
   --venue-form-text: #244b66;
@@ -22,6 +24,12 @@
   --venue-form-input-text: #244b66;
   --venue-form-help: #567386;
   --venue-form-error: #a52929;
+  --message-background: #e7f2e8;
+  --message-text: #245c35;
+  --message-border: #b7d7bd;
+  --disabled-text: #6b7280;
+  --button-danger-color: #a52929;
+  --button-danger-background: #a52929;
   --venue-form-focus: #397ead;
   --venue-form-focus-ring: rgb(57 126 173 / 20%);
   --venue-price-primary: #356a40;
@@ -36,16 +44,18 @@ body.dark {
   --header-background: #2c2c2c;
   --hero-text-background: #3a3a3a;
   --hero-text-color: #ffffff;
-  --button-background: #8d694e;
+  --button-background: #6f4f3a;
   --button-text-color: #ffffff;
-  --login-background: #8d694e;
+  --login-background: #6f4f3a;
   --login-text-color: #ffffff;
-  --signup-background: #359c5d;
+  --signup-background: #276b3f;
   --signup-text-color: #ffffff;
-  --darkmode-button: #8d694e;
+  --darkmode-button: #6f4f3a;
   --hero-description: #ffffff;
   --venue-background: #2c2c2c;
   --venue-location: #ffffff;
+  --venue-feed-eyebrow: #80cbc4;
+  --venue-feed-description: #ffffff;
   --venue-titles: #ffffff;
   --venue-description: #ffffff;
   --venue-form-border: #4a5560;
@@ -55,6 +65,12 @@ body.dark {
   --venue-form-input-text: #f3f4f6;
   --venue-form-help: #cbd5e1;
   --venue-form-error: #ff8a80;
+  --message-background: #1f3a29;
+  --message-text: #b9e6c6;
+  --message-border: #477755;
+  --flatpickr-disabled-text: #a3aab5;
+  --button-danger-color: #ff8a80;
+  --button-danger-background: #a52929;
   --venue-form-focus: #80cbc35d;
   --venue-form-focus-ring: rgb(76 175 80 / 28%);
   --venue-price-primary: #80cbc4;
@@ -121,7 +137,21 @@ a {
   color: var(--venue-link);
 }
 .button-dark {
+  color: #fff;
   background-color: var(--darkmode-button);
+}
+
+.message {
+  margin-bottom: 16px;
+  padding: 12px 16px;
+  border: 1px solid;
+  border-radius: 6px;
+}
+
+.message--success {
+  border-color: var(--message-border);
+  background: var(--message-background);
+  color: var(--message-text);
 }
 
 .buttons a {
@@ -269,7 +299,7 @@ a {
 
 .venue-feed_eyebrow {
   margin: 0 0 8px;
-  color: #397449;
+  color: var(--venue-feed-eyebrow);
   font-size: 0.8rem;
   font-weight: 700;
   letter-spacing: 0.1em;
@@ -286,7 +316,7 @@ a {
 .venue-feed_intro > p:last-child {
   max-width: 560px;
   margin: 12px 0 0;
-  color: var(--venue-description);
+  color: var(--venue-feed-description);
   line-height: 1.6;
 }
 
@@ -365,7 +395,7 @@ a {
 
 .venue-card_title a:hover,
 .venue-card_title a:focus-visible {
-  color: #397449;
+  color: var(--venue-link);
 }
 
 .venue-card_description {
@@ -416,6 +446,56 @@ a {
 
 .venue-detail_location {
   color: var(--venue-location);
+}
+
+.venue-detail .flatpickr-calendar.inline {
+  display: block;
+  margin: 16px 0;
+  border: 1px solid var(--venue-form-border);
+  background: var(--venue-background);
+  color: var(--venue-form-text);
+  box-shadow: none;
+}
+
+.venue-detail .flatpickr-calendar::before,
+.venue-detail .flatpickr-calendar::after,
+.venue-detail .flatpickr-calendar .flatpickr-months,
+.venue-detail .flatpickr-calendar .flatpickr-weekdays {
+  border-bottom-color: var(--venue-background);
+  background: var(--venue-background);
+}
+
+.venue-detail .flatpickr-calendar .flatpickr-current-month,
+.venue-detail .flatpickr-calendar .flatpickr-month,
+.venue-detail .flatpickr-calendar .flatpickr-weekday,
+.venue-detail .flatpickr-calendar .flatpickr-day,
+.venue-detail .flatpickr-calendar .flatpickr-prev-month,
+.venue-detail .flatpickr-calendar .flatpickr-next-month {
+  color: var(--venue-form-text);
+}
+
+.venue-detail .flatpickr-calendar .flatpickr-monthDropdown-months,
+.venue-detail .flatpickr-calendar input.cur-year {
+  background: transparent;
+  color: var(--venue-form-text);
+}
+
+.venue-detail .flatpickr-calendar .flatpickr-prev-month svg,
+.venue-detail .flatpickr-calendar .flatpickr-next-month svg {
+  fill: var(--venue-form-text);
+}
+
+.venue-detail .flatpickr-calendar .flatpickr-day.flatpickr-disabled {
+  color: var(--flatpickr-disabled-text);
+}
+
+.venue-detail .flatpickr-calendar .flatpickr-day.selected,
+.venue-detail .flatpickr-calendar .flatpickr-day.startRange,
+.venue-detail .flatpickr-calendar .flatpickr-day.endRange,
+.venue-detail .flatpickr-calendar .flatpickr-day.selected:hover {
+  border-color: var(--button-background);
+  background: var(--button-background);
+  color: var(--button-text-color);
 }
 
 .venue-feed_sentinel {
@@ -514,17 +594,18 @@ a {
 
 .button-danger {
   padding: 12px 22px;  
-  border: 2px solid #d9534f;
+  border: 2px solid var(--button-danger-color);
   border-radius: 6px;
   background: transparent;
-  color: #d9534f;
+  color: var(--button-danger-color);
   font: inherit;
   cursor: pointer;
 }
 
 .button-danger:hover,
 .button-danger:focus-visible {
-  background: #d9534f;
+  border-color: var(--button-danger-background);
+  background: var(--button-danger-background);
   color: #fff;
 }
 

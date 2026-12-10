@@ -7,7 +7,7 @@
 
     <title>Local Book</title>
     
-    <link rel="stylesheet" href="{% static 'pages/styles.css' %}?v=2" />
+    <link rel="stylesheet" href="{% static 'pages/styles.css' %}?v=3" />
     <script src="{% static 'pages/theme.js' %}" defer></script>
 
   </head>
@@ -39,15 +39,17 @@
 </div>
     </header>
 
-    <section id="main-content" class="hero">
-      <h1>Book A Place - Share The Space</h1>
+    <main id="main-content" tabindex="-1">
+      <section class="hero">
+        <h1>Book A Place - Share The Space</h1>
 
-      <p>The best place to find unique local spaces</p>
+        <p>The best place to find unique local spaces</p>
 
-      <div class="hero_actions">
-        <a href="{% url 'venue_feed' %}" class="explore">Doom Scroll Spaces</a>
-        <a href="{% url 'event_feed' %}" class="explore">Doom Scroll Events</a>
-      </div>
-    </section>
+        <div class="hero_actions">
+          <a href="{% url 'venue_feed' %}" class="explore">Doom Scroll Spaces</a>
+          <a href="{% url 'event_feed' %}" class="explore">Doom Scroll Events</a>
+        </div>
+      </section>
+    </main>
   </body>
 </html>
