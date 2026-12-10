@@ -458,8 +458,7 @@ a {
   box-shadow: none;
 }
 
-.venue-detail .flatpickr-calendar::before,
-.venue-detail .flatpickr-calendar::after,
+
 .venue-detail .flatpickr-calendar .flatpickr-months,
 .venue-detail .flatpickr-calendar .flatpickr-weekdays {
   border-bottom-color: var(--venue-background);
