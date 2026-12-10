@@ -12,6 +12,7 @@ from .views import (
     venue_feed,
     venue_feed_items,
     my_venues,
+    delete_venue_image,
     event_feed,
     event_feed_items
 )
@@ -31,6 +32,11 @@ urlpatterns = [
         name="booking_update_status",
     ),
     path("my_venues/", my_venues, name="my_venues"),
+    path(
+        "<int:pk>/images/<int:image_pk>/delete/",
+        delete_venue_image,
+        name="delete_venue_image",
+    ),
     path("<int:pk>/delete/", VenueDeleteView.as_view(), name="venue_delete"),
     path("events/", event_feed, name="event_feed"),
     path("events/items/", event_feed_items, name="event_feed_items"),

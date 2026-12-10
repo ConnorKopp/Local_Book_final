@@ -24,5 +24,36 @@
       <a href="{% url 'venue_feed' %}" class="button button--secondary">Cancel</a>
     </div>
   </form>
+
+  {% if object %}
+    <div class="venue-existing-images">
+      <h2>Uploaded images</h2>
+
+      <div class="venue-image-gallery">
+        {% for venue_image in object.images.all %}
+          <div class="venue-image-item">
+            <img
+            src="{{ venue_image.image.url }}"
+            alt="Image of {{ object.name }}"
+            style="display: block; width: 180px !important; height: 130px !important; max-width: 180px !important; object-fit: cover !important;"
+            >
+
+            <form
+              method="post"
+              action="{% url 'delete_venue_image' object.pk venue_image.pk %}"
+            >
+              {% csrf_token %}
+              <button type="submit" class="button button--secondary">
+                Remove image
+              </button>
+            </form>
+          </div>
+        {% empty %}
+          <p>No images uploaded yet.</p>
+        {% endfor %}
+      </div>
+    </div>
+  {% endif %}
+
 </section>
 {% endblock content %}

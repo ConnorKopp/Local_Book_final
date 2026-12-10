@@ -27,7 +27,7 @@
   {% if is_owner %}
     <a href="{% url 'venue_edit' venue.pk %}" class="button button--primary">Edit venue details</a>
     <a href="{% url 'venue_availability' venue.pk %}" class="button">Manage availability</a>
-    <h2>Upcoming bookings</h2>
+    <h1>Upcoming bookings</h1>
     {% for booking in upcoming_bookings %}
       <div class="booking-request">
         <p>
