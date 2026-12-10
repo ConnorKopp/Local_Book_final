@@ -5,6 +5,7 @@ from .views import (
     VenueDetailView,
     VenueListView,
     VenueUpdateView,
+    VenueDeleteView,
     book_venue,
     manage_availability,
     update_booking_status,
@@ -12,6 +13,8 @@ from .views import (
     venue_feed_items,
     my_venues,
     delete_venue_image,
+    event_feed,
+    event_feed_items
 )
 
 urlpatterns = [
@@ -34,4 +37,7 @@ urlpatterns = [
         delete_venue_image,
         name="delete_venue_image",
     ),
+    path("<int:pk>/delete/", VenueDeleteView.as_view(), name="venue_delete"),
+    path("events/", event_feed, name="event_feed"),
+    path("events/items/", event_feed_items, name="event_feed_items"),
 ]
